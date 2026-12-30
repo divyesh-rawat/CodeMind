@@ -22,5 +22,3 @@ npm install
 echo VITE_API_URL=http://localhost:8000> .env
 npm run dev
 ```
-
-Browser mein http://localhost:5173 kholo.
