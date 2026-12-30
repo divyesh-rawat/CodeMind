@@ -1,30 +1,26 @@
-# CodeMind: AI-Powered Codebase Memory System
+## Live Demo
+🌐 https://code-mind-nu.vercel.app
 
-GitHub repo ya ZIP upload karo aur code ke baare mein sawal poochho.
-Jawab file references ke saath milta hai.
+## Run Locally
+Requirements: Python 3.11, Node.js, Git, Gemini API key
 
-## Features
-- GitHub URL aur ZIP ingestion
-- Code chunking (Python: AST; JS, Java, Go: brace matching)
-- Hybrid search (vector + BM25)
-- Gemini se jawab, source citations ke saath
-- Project memory notes
+### Backend
+```bash
+cd backend
+py -3.11 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env
+# .env mein GEMINI_API_KEY daalo
+uvicorn app.main:app --reload --port 8000
+```
 
-## Tech Stack
-FastAPI, React, ChromaDB, Sentence Transformers (all-MiniLM-L6-v2),
-Gemini API, SQLite
+### Frontend (naya terminal)
+```bash
+cd frontend
+npm install
+echo VITE_API_URL=http://localhost:8000> .env
+npm run dev
+```
 
-## Run locally
-Backend:
-    cd backend
-    pip install -r requirements.txt
-    # .env.example ko .env mein copy karke GEMINI_API_KEY daalo
-    uvicorn app.main:app --reload
-
-Frontend:
-    cd frontend
-    npm install
-    npm run dev
-
-## Author
-Divyeshsinh Ravat: https://github.com/divyesh-rawat
+Browser mein http://localhost:5173 kholo.
